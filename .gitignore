@@ -33,6 +33,13 @@ desktop.ini
 pyo_extracted/
 pyo-*/
 
+# Generated audio files
+*.wav
+*.aif
+*.aiff
+*.mp3
+*.ogg
+
 # Compiled files
 *.pyc
 *.pyo
