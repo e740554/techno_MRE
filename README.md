@@ -30,11 +30,26 @@ pip install pyo.zip
 - `pyo.zip` - Pyo sound synthesis library distribution
 - `pyo-1.0.5` - Extracted Pyo source code directory
 - `Techno kick loop.py` - Example Python script for audio processing
+- `web/` - Browser MVP for a Bach/Escher-inspired techno loop mixer and visualizer
 - `.venv` - Python virtual environment
 
 ## Usage
 
 The primary purpose of this project is to work with the Pyo audio library for sound synthesis and music creation. The included example file demonstrates how to work with audio loops and processing.
+
+### Browser MVP
+
+Open `web/index.html` in a modern browser to run the Bach Escher Techno Lab prototype.
+
+The MVP is dependency-free and uses:
+- Web Audio API for kick, bass, lead, hats, tempo, and mixer levels
+- Canvas 2D for recursive Escher-inspired visuals
+- Plain HTML/CSS/JavaScript so the prototype can run without npm or CDN setup
+
+Good next libraries once the concept is proven:
+- Tone.js for a more robust transport, sequencer, synth, sampler, and effects graph
+- p5.js for friendlier creative-coding visuals and responsive generative sketches
+- NexusUI or Shoelace if the mixer controls need richer reusable UI widgets
 
 ## Troubleshooting
 

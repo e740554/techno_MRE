@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bach Escher Techno Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Bach Escher Techno Lab</h1>
+          <p class="status-line" id="statusLine">Stopped</p>
+        </div>
+        <div class="transport">
+          <button class="primary-button" id="playButton" type="button" aria-pressed="false">Play</button>
+          <label class="tempo-control" for="bpm">
+            <span>BPM</span>
+            <input id="bpm" type="range" min="92" max="152" value="128">
+            <output id="bpmValue" for="bpm">128</output>
+          </label>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Techno mixer and visualizer">
+        <aside class="panel mixer-panel" aria-label="Mixer">
+          <div class="panel-heading">
+            <h2>Mix</h2>
+            <span id="stepReadout">Step 01</span>
+          </div>
+
+          <label class="fader" for="kickLevel">
+            <span>Kick</span>
+            <input id="kickLevel" type="range" min="0" max="100" value="88">
+            <output id="kickValue" for="kickLevel">88</output>
+          </label>
+
+          <label class="fader" for="bassLevel">
+            <span>Bass</span>
+            <input id="bassLevel" type="range" min="0" max="100" value="72">
+            <output id="bassValue" for="bassLevel">72</output>
+          </label>
+
+          <label class="fader" for="leadLevel">
+            <span>Lead</span>
+            <input id="leadLevel" type="range" min="0" max="100" value="56">
+            <output id="leadValue" for="leadLevel">56</output>
+          </label>
+
+          <label class="fader" for="hatLevel">
+            <span>Hats</span>
+            <input id="hatLevel" type="range" min="0" max="100" value="62">
+            <output id="hatValue" for="hatLevel">62</output>
+          </label>
+        </aside>
+
+        <section class="visual-stage" aria-label="Recursive visual canvas">
+          <canvas id="visualizer" width="960" height="720"></canvas>
+          <div class="stage-overlay">
+            <span>Strange Loop</span>
+            <strong id="loopDepth">Depth 4</strong>
+          </div>
+        </section>
+
+        <aside class="panel controls-panel" aria-label="Pattern controls">
+          <div class="panel-heading">
+            <h2>Pattern</h2>
+            <span id="energyReadout">Energy 0.00</span>
+          </div>
+
+          <label class="select-control" for="canonMode">
+            <span>Canon</span>
+            <select id="canonMode">
+              <option value="plain">Plain</option>
+              <option value="staggered" selected>Staggered</option>
+              <option value="mirror">Mirror</option>
+              <option value="inverted">Inverted</option>
+            </select>
+          </label>
+
+          <label class="select-control" for="patternMode">
+            <span>Pattern</span>
+            <select id="patternMode">
+              <option value="steady" selected>Steady</option>
+              <option value="offbeat">Offbeat</option>
+              <option value="broken">Broken</option>
+              <option value="dense">Dense</option>
+            </select>
+          </label>
+
+          <label class="fader" for="recursionAmount">
+            <span>Recursion</span>
+            <input id="recursionAmount" type="range" min="1" max="6" value="4">
+            <output id="recursionValue" for="recursionAmount">4</output>
+          </label>
+
+          <label class="fader" for="counterpointAmount">
+            <span>Counterpoint</span>
+            <input id="counterpointAmount" type="range" min="0" max="100" value="58">
+            <output id="counterpointValue" for="counterpointAmount">58</output>
+          </label>
+        </aside>
+      </section>
+
+      <section class="sequencer" aria-label="Sixteen step sequencer">
+        <div class="sequence-row" data-track="kick">
+          <span>Kick</span>
+          <div class="steps" id="kickSteps"></div>
+        </div>
+        <div class="sequence-row" data-track="bass">
+          <span>Bass</span>
+          <div class="steps" id="bassSteps"></div>
+        </div>
+        <div class="sequence-row" data-track="lead">
+          <span>Lead</span>
+          <div class="steps" id="leadSteps"></div>
+        </div>
+        <div class="sequence-row" data-track="hat">
+          <span>Hats</span>
+          <div class="steps" id="hatSteps"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
